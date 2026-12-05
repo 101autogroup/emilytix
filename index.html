@@ -279,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
     <p class="sub">Upload your sold customers. Buyer Radar checks them every day, and <b>Emily, your Smart BDC Agent,</b> tells you who's back in the market, so your team calls them first.</p>
     <div class="cta-row">
       <a href="https://my.emilytix.com/demo" class="btn btn-primary">Try it free on 100 customers</a>
-      <button type="button" class="btn btn-ghost" id="watchBtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch · 43 sec</button>
+      <button type="button" class="btn btn-ghost" id="watchBtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch · 1 min</button>
       <a href="#pricing" class="btn btn-ghost">See pricing</a>
     </div>
     <div class="trust"><span>Checked every day</span><span>Month‑to‑month</span><span>First 30 days included with setup</span></div>
@@ -291,13 +291,24 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
         <div class="kpi hot"><b>37</b><span>shopping now</span></div>
         <div class="kpi"><b>9</b><span>on your website</span></div>
       </div>
-      <div class="row"><div class="who"><b>Maria G.</b><small>Bought 2022 RAV4 · lease ends soon · active 2 days</small></div><span class="tag hot">Shopping now</span></div>
+      <div class="row"><div class="who"><b>Maria G.</b><small>Bought 2022 RAV4 · active 2 days</small></div><span class="tag hot">Shopping now</span></div>
       <div class="row"><div class="who"><b>David &amp; Kim L.</b><small>Bought 2021 Highlander · viewed 3 SUVs on your site</small></div><span class="tag site">On your website</span></div>
       <div class="row"><div class="who"><b>James R.</b><small>Bought 2020 Tacoma · researching trucks this week</small></div><span class="tag hot">Shopping now</span></div>
       <div class="row"><div class="who"><b>Ana P.</b><small>Bought 2023 Camry · no signals</small></div><span class="tag quiet">Quiet</span></div>
       <div class="feed-note">Illustration with sample data. Your own dashboard lives at my.emilytix.com.</div>
   </div>
 </header>
+
+<!-- BUYER RADAR VIDEO -->
+<section class="wrap sec" id="radar-video" style="padding-top:20px">
+  <div class="sec-head c reveal"><span class="eyebrow">Watch · 1 min</span><h2>How Buyer Radar finds your past buyers before they buy somewhere else.</h2></div>
+  <div class="vwrap reveal">
+    <div class="vbox" id="vboxRadar">
+      <video id="radarVideo" playsinline preload="metadata" poster="/assets/buyer-radar-video.jpg" width="1920" height="1080"><source src="/assets/buyer-radar-video.mp4" type="video/mp4"></video>
+      <button class="bigplay" id="bigPlayRadar" type="button" aria-label="Play the 1-minute Buyer Radar video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
+  </div>
+</section>
 
 <!-- PROBLEM -->
 <section class="problem">
@@ -513,18 +524,27 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
 <script>
 /* video: big play + hero "Watch" button */
 (function(){
-  var v=document.getElementById('adVideo'),b=document.getElementById('bigPlay'),box=document.getElementById('vbox'),w=document.getElementById('watchBtn'),a=document.getElementById('demoAudio');
-  function play(){v.controls=true;box.classList.add('playing');if(a&&!a.paused)a.pause();v.play();}
-  b.addEventListener('click',play);
-  w.addEventListener('click',function(){box.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(play,450);});
-  v.addEventListener('ended',function(){box.classList.remove('playing');v.controls=false;v.load();});
+  var a=document.getElementById('demoAudio'),vids=[];
+  function setup(vid,btn,boxId){
+    var v=document.getElementById(vid),b=document.getElementById(btn),box=document.getElementById(boxId);
+    if(!v||!b||!box) return null;
+    vids.push(v);
+    function play(){vids.forEach(function(o){if(o!==v&&!o.paused)o.pause();});v.controls=true;box.classList.add('playing');if(a&&!a.paused)a.pause();v.play();}
+    b.addEventListener('click',play);
+    v.addEventListener('ended',function(){box.classList.remove('playing');v.controls=false;v.load();});
+    return {box:box,play:play};
+  }
+  var radar=setup('radarVideo','bigPlayRadar','vboxRadar');
+  setup('adVideo','bigPlay','vbox');
+  var w=document.getElementById('watchBtn');
+  if(w&&radar) w.addEventListener('click',function(){radar.box.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(radar.play,450);});
 })();
 
 /* real call player */
 (function(){
   var a=document.getElementById('demoAudio'),btn=document.getElementById('plBtn'),pl=document.getElementById('player'),t=document.getElementById('plTime'),v=document.getElementById('adVideo');
   function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-  btn.addEventListener('click',function(){if(a.paused){if(v&&!v.paused)v.pause();a.play();}else{a.pause();}});
+  btn.addEventListener('click',function(){if(a.paused){document.querySelectorAll('video').forEach(function(x){if(!x.paused)x.pause();});a.play();}else{a.pause();}});
   a.addEventListener('play',function(){pl.classList.add('playing');});
   a.addEventListener('pause',function(){pl.classList.remove('playing');});
   a.addEventListener('timeupdate',function(){t.textContent=fmt(a.currentTime)+' / '+fmt(a.duration);});
