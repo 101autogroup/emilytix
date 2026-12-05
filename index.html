@@ -82,6 +82,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(10,13,18,.82);backdrop-filt
 .bigplay:hover{transform:scale(1.06)}
 .bigplay svg{width:34px;height:34px;fill:#1a0d02;margin-left:5px}
 .vbox.playing .bigplay{display:none}
+.vwrap{max-width:880px;margin:0 auto}
 .vcap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:13.5px;color:var(--dim)}
 .vcap b{color:var(--text);font-weight:600}
 
@@ -100,8 +101,9 @@ nav{position:sticky;top:0;z-index:50;background:rgba(10,13,18,.82);backdrop-filt
 .sec-head p{color:var(--dim);margin-top:14px;font-size:18px}
 
 /* how it works */
-.how{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:start}
-.steps{display:flex;flex-direction:column;gap:14px}
+.how{display:block}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{align-content:start}
 .step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 .step .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--amber);width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,138,43,.35);display:flex;align-items:center;justify-content:center;background:rgba(255,138,43,.07)}
 .step h3{font-size:20px;margin-bottom:5px}
@@ -173,6 +175,8 @@ nav{position:sticky;top:0;z-index:50;background:rgba(10,13,18,.82);backdrop-filt
 .strip p{font-size:16px;color:var(--dim);flex:1 1 420px}
 .strip p b{color:var(--text)}
 .strip .btn{padding:12px 20px;font-size:15px}
+.shops{display:inline-block;margin-top:6px;font-size:14.5px}
+.shops a{color:var(--amber2);text-decoration:underline;text-underline-offset:3px}
 .fine{margin-top:18px;font-size:13px;color:var(--faint);text-align:center;max-width:820px;margin-left:auto;margin-right:auto}
 
 /* demo */
@@ -229,6 +233,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
 @media (max-width:980px){
+  .steps{grid-template-columns:1fr}
   .navlinks{display:none}
   .hero,.how,.plans,.demo{grid-template-columns:1fr}
   .hero{padding-top:40px;gap:36px}
@@ -279,12 +284,18 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
     </div>
     <div class="trust"><span>Checked every day</span><span>Month‑to‑month</span><span>First 30 days included with setup</span></div>
   </div>
-  <div>
-    <div class="vbox" id="vbox">
-      <video id="adVideo" playsinline preload="metadata" poster="/assets/emilytix-video.jpg" width="1920" height="1080"><source src="/assets/emilytix-video.mp4" type="video/mp4"></video>
-      <button class="bigplay" id="bigPlay" type="button" aria-label="Play the 43-second video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-    </div>
-    <div class="vcap"><span><b>Emilytix in 43 seconds</b></span><span>Sound on</span></div>
+    <div class="feed" aria-label="Sample Buyer Radar dashboard">
+      <div class="feed-top"><b>Buyer Radar · today</b><small>Sample view</small></div>
+      <div class="kpis">
+        <div class="kpi"><b>2,418</b><span>sold customers watched</span></div>
+        <div class="kpi hot"><b>37</b><span>shopping now</span></div>
+        <div class="kpi"><b>9</b><span>on your website</span></div>
+      </div>
+      <div class="row"><div class="who"><b>Maria G.</b><small>Bought 2022 RAV4 · lease ends soon · active 2 days</small></div><span class="tag hot">Shopping now</span></div>
+      <div class="row"><div class="who"><b>David &amp; Kim L.</b><small>Bought 2021 Highlander · viewed 3 SUVs on your site</small></div><span class="tag site">On your website</span></div>
+      <div class="row"><div class="who"><b>James R.</b><small>Bought 2020 Tacoma · researching trucks this week</small></div><span class="tag hot">Shopping now</span></div>
+      <div class="row"><div class="who"><b>Ana P.</b><small>Bought 2023 Camry · no signals</small></div><span class="tag quiet">Quiet</span></div>
+      <div class="feed-note">Illustration with sample data. Your own dashboard lives at my.emilytix.com.</div>
   </div>
 </header>
 
@@ -301,19 +312,6 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
       <div class="step reveal"><div class="n">01</div><div><h3>Upload your sold list</h3><p>A simple export of your sold customers from your DMS or CRM. We refresh old phone numbers, emails and addresses automatically.</p></div></div>
       <div class="step reveal"><div class="n">02</div><div><h3>Radar checks them every day</h3><p>Each customer is matched against live in‑market car‑shopper data from across the web and against visitors to your own website. Anyone at the same household address counts too.</p></div></div>
       <div class="step reveal"><div class="n">03</div><div><h3>Emily tells you who's back</h3><p>Emily ranks who is most in‑market, emails your managers a daily digest, and tags re‑active buyers in your CRM where your software allows.</p></div></div>
-    </div>
-    <div class="feed reveal" aria-label="Sample Buyer Radar dashboard">
-      <div class="feed-top"><b>Buyer Radar · today</b><small>Sample view</small></div>
-      <div class="kpis">
-        <div class="kpi"><b>2,418</b><span>sold customers watched</span></div>
-        <div class="kpi hot"><b>37</b><span>shopping now</span></div>
-        <div class="kpi"><b>9</b><span>on your website</span></div>
-      </div>
-      <div class="row"><div class="who"><b>Maria G.</b><small>Bought 2022 RAV4 · lease ends soon · active 2 days</small></div><span class="tag hot">Shopping now</span></div>
-      <div class="row"><div class="who"><b>David &amp; Kim L.</b><small>Bought 2021 Highlander · viewed 3 SUVs on your site</small></div><span class="tag site">On your website</span></div>
-      <div class="row"><div class="who"><b>James R.</b><small>Bought 2020 Tacoma · researching trucks this week</small></div><span class="tag hot">Shopping now</span></div>
-      <div class="row"><div class="who"><b>Ana P.</b><small>Bought 2023 Camry · no signals</small></div><span class="tag quiet">Quiet</span></div>
-      <div class="feed-note">Illustration with sample data. Your own dashboard lives at my.emilytix.com.</div>
     </div>
   </div>
 </section>
@@ -372,8 +370,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
       <div class="addons grow">
         <h4>Add‑ons</h4>
         <div class="addon"><span>Website pixel (shopper insights)</span><b>+$500/mo</b></div>
-        <div class="addon"><span>1 buyer‑intent audience for your area</span><b class="tbd">+$___/mo</b></div>
-        <div class="addon"><span>Retargeting audiences synced to Meta &amp; Google</span><b class="tbd">+$___/mo</b></div>
+        <div class="addon"><span>1 buyer‑intent audience for your area</span><b>+$795/mo</b></div>
+        <div class="addon"><span>Retargeting audiences synced to Meta &amp; Google</span><b>+$595/mo</b></div>
         <div class="addon"><span>Grow: we run your Meta &amp; Google ads</span><b>$3,500/mo</b></div>
       </div>
       <a href="https://link.fastpaydirect.com/payment-link/6953254a931bca62f51b5cf9" class="btn btn-ghost">Start Answer →</a>
@@ -382,7 +380,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
   </div>
 
   <div class="strip reveal">
-    <p><b>Only need nights &amp; overflow?</b> Basic: $299/mo + $295 setup. Emily answers when you're closed or miss the call. 400 min/mo, lead summaries by email.</p>
+    <p><b>Only need nights &amp; overflow?</b> Basic: $299/mo + $295 setup. Emily answers when you're closed or miss the call. 400 min/mo, lead summaries by email.<br><span class="shops">Repair shop, body shop or small lot? <a href="https://autoshopreceptionist.com">See plans built for you at AutoShopReceptionist.com →</a></span></p>
     <a href="https://link.fastpaydirect.com/payment-link/6ae8257100921ddbe8ee1069" class="btn btn-ghost">Start Basic →</a>
   </div>
   <div class="strip reveal" style="margin-top:12px">
@@ -390,6 +388,17 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
     <a href="#demo" class="btn btn-ghost" data-plan="Enterprise / Dealer Group">Talk to us →</a>
   </div>
   <p class="fine">Every plan: first 30 days included with setup, with unlimited tuning. Cancel before day 31 and you never pay a monthly fee. Setup fees are non‑refundable. Grow is a 12‑month agreement with $2,500 setup; ad spend is paid by you directly to Meta and Google. *Some features depend on your store's CRM and website software. We'll confirm what works for your store before you sign up.</p>
+</section>
+
+<!-- VIDEO -->
+<section class="wrap sec" id="video" style="padding-top:40px">
+  <div class="sec-head c reveal"><span class="eyebrow">Watch · 43 sec</span><h2>"Don't answer it." What happens when nobody picks up.</h2></div>
+  <div class="vwrap reveal">
+    <div class="vbox" id="vbox">
+      <video id="adVideo" playsinline preload="metadata" poster="/assets/emilytix-video.jpg" width="1920" height="1080"><source src="/assets/emilytix-video.mp4" type="video/mp4"></video>
+      <button class="bigplay" id="bigPlay" type="button" aria-label="Play the 43-second video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    </div>
+  </div>
 </section>
 
 <!-- DEMO -->
@@ -401,7 +410,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
       <p class="lead">See which of your past buyers are shopping right now, in your own dashboard, before you pay anything.</p>
       <ol class="dsteps">
         <li><div><b>Request access</b><span>Takes 30 seconds.</span></div></li>
-        <li><div><b>We email your demo login</b><span>Within one business day.</span></div></li>
+        <li><div><b>We email your demo login</b><span>Within 48 hours.</span></div></li>
         <li><div><b>Upload up to 100 sold customers</b><span>A CSV with name, phone, email, vehicle and sold date.</span></div></li>
         <li><div><b>Watch who lights up</b><span>Shopping now, on your website, or quiet.</span></div></li>
       </ol>
@@ -487,7 +496,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
 <footer>
   <div class="wrap footin">
     <a href="/" class="brand"><img src="/assets/brand/emilytix-mark.svg" class="brandmark" alt="Emilytix" width="34" height="34"><span class="brandtext"><span class="brandname">emily<span class="tix">tix</span></span><span class="tagline">Every call answered. Every buyer tracked.</span></span></a>
-    <div class="flinks"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#demo">Free demo</a><a href="https://my.emilytix.com">Client login</a><a href="mailto:sales@emilytix.com">sales@emilytix.com</a><a href="tel:18054010258">Call Emily: (805) 401‑0258</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+    <div class="flinks"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#demo">Free demo</a><a href="https://my.emilytix.com">Client login</a><a href="mailto:sales@emilytix.com">sales@emilytix.com</a><a href="tel:18054010258">Call Emily: (805) 401‑0258</a><a href="https://autoshopreceptionist.com">Repair shops</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
     <span>© 2026 Buyer Radar by Emilytix · Emilytix is a division of Joel DM Inc. · Oxnard, CA</span>
   </div>
 </footer>
@@ -503,7 +512,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
   var v=document.getElementById('adVideo'),b=document.getElementById('bigPlay'),box=document.getElementById('vbox'),w=document.getElementById('watchBtn'),a=document.getElementById('demoAudio');
   function play(){v.controls=true;box.classList.add('playing');if(a&&!a.paused)a.pause();v.play();}
   b.addEventListener('click',play);
-  w.addEventListener('click',function(){box.scrollIntoView({behavior:'smooth',block:'center'});play();});
+  w.addEventListener('click',function(){box.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(play,450);});
   v.addEventListener('ended',function(){box.classList.remove('playing');v.controls=false;v.load();});
 })();
 
@@ -548,7 +557,7 @@ document.querySelectorAll('[data-plan]').forEach(function(el){el.addEventListene
       .then(function(){
         form.reset();
         msg.className='fnote ok';
-        msg.textContent="Thanks. We'll email your demo login within one business day.";
+        msg.textContent="Thanks. We'll email your demo login within 48 hours.";
         btn.disabled=false; btn.textContent=label;
       });
   });
