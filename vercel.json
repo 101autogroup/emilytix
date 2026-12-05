@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/dealers", "destination": "/", "permanent": true },
+    { "source": "/dealers/", "destination": "/", "permanent": true }
+  ]
+}
