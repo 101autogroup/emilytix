@@ -177,6 +177,18 @@ nav{position:sticky;top:0;z-index:50;background:rgba(10,13,18,.82);backdrop-filt
 .strip .btn{padding:12px 20px;font-size:15px}
 .shops{display:inline-block;margin-top:6px;font-size:14.5px}
 .shops a{color:var(--amber2);text-decoration:underline;text-underline-offset:3px}
+.payback{margin:0 auto 46px;max-width:980px;text-align:center;padding:40px 28px 30px;border:1px solid rgba(255,138,43,.3);border-radius:22px;background:radial-gradient(ellipse at top,rgba(255,138,43,.10),transparent 70%),var(--panel)}
+.payback h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,4.6vw,56px);line-height:1.05;letter-spacing:-.02em}
+.payback h3 em{font-style:normal;color:var(--amber)}
+.payback .math{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,36px);flex-wrap:wrap;margin:28px 0 18px}
+.payback .num b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(38px,5.4vw,64px);font-weight:700;line-height:1}
+.payback .num span{display:block;margin-top:8px;font-size:14px;color:var(--dim)}
+.payback .num.win b{color:var(--green)}
+.payback .vs{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.16em;color:var(--faint)}
+.payback p{color:var(--dim);font-size:17px}
+.payback small{display:block;margin-top:12px;font-size:12.5px;color:var(--faint)}
+.guarantee{padding:16px 18px;margin:0 0 18px;border-radius:14px;border:1px solid rgba(255,138,43,.4);background:rgba(255,138,43,.07);font-size:14.5px;color:var(--dim)}
+.guarantee b{display:block;color:var(--amber);font-family:'Space Grotesk',sans-serif;font-size:17px;margin-bottom:4px}
 .fine{margin-top:18px;font-size:13px;color:var(--faint);text-align:center;max-width:820px;margin-left:auto;margin-right:auto}
 
 /* demo */
@@ -329,7 +341,18 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
 
 <!-- PRICING -->
 <section class="wrap sec" id="pricing" style="padding-top:20px">
-  <div class="sec-head c reveal"><span class="eyebrow">Pricing</span><h2>Pick what your store needs.</h2><p>Month‑to‑month. Setup is charged today, your first 30 days are included, and the monthly fee starts on day 31.</p></div>
+  <div class="sec-head c reveal"><span class="eyebrow">Pricing</span><h2>Pick what your store needs.</h2><p>Month‑to‑month. Setup is charged today and your first 30 days are included. Buyer Radar's monthly fee only starts once it finds you 50 buyers.</p></div>
+
+  <div class="payback reveal">
+    <h3>One recovered sale a month <em>pays for Radar.</em></h3>
+    <div class="math">
+      <div class="num"><b>$1,295</b><span>Buyer Radar per month</span></div>
+      <div class="vs">VS</div>
+      <div class="num win"><b>$3,000+</b><span>gross on one retail deal, front + F&amp;I</span></div>
+    </div>
+    <p>Every sale after that is profit. And you keep the service customer.</p>
+    <small>Based on 2026 U.S. franchised dealer averages for front gross plus F&amp;I per vehicle retailed. Your store's numbers will vary.</small>
+  </div>
 
   <div class="plans">
     <!-- BUYER RADAR -->
@@ -351,10 +374,11 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
         <li>Dashboard at my.emilytix.com, with export</li>
         <li>Privacy policy &amp; consent setup</li>
       </ul>
+      <div class="guarantee"><b>The 50‑buyer guarantee</b>Radar finds 50 of your past buyers back in market in your first 30 days, or you don't pay the monthly fee. Your $1,295/mo starts only once it has.†</div>
       <div class="grow"><div class="freefirst"><b>Try it free first.</b><span>Run Buyer Radar on 100 of your sold customers and see who's shopping before you pay. <a href="https://my.emilytix.com/demo">Start the free demo →</a></span></div></div>
       <p class="nocall">Emily manages your data on this plan. She doesn't take calls. Want her on the phones too? <a href="#answer">Add Answer</a>.</p>
       <a href="https://link.fastpaydirect.com/payment-link/6ae830bc00921ddbe8ee1080" class="btn btn-primary">Start Buyer Radar →</a>
-      <p class="billing"><b>$1,595 today</b>, then $1,295/mo from day 31 · cancel anytime</p>
+      <p class="billing"><b>$1,595 today</b>, then $1,295/mo once Radar finds 50 buyers · cancel anytime</p>
     </div>
 
     <!-- ANSWER -->
@@ -398,7 +422,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
     <p><b>Dealer group or multi‑rooftop?</b> Enterprise plans from $10,000/mo.</p>
     <a href="#demo" class="btn btn-ghost" data-plan="Enterprise / Dealer Group">Talk to us →</a>
   </div>
-  <p class="fine">Every plan: first 30 days included with setup, with unlimited tuning. Cancel before day 31 and you never pay a monthly fee. Setup fees are non‑refundable. Grow is a 12‑month agreement with $2,500 setup; ad spend is paid by you directly to Meta and Google. *Some features depend on your store's CRM and website software. We'll confirm what works for your store before you sign up.</p>
+  <p class="fine">†Buyer Radar guarantee: if fewer than 50 of your sold customers are flagged “Shopping now” or “On your website” in your first 30 days, your monthly fee doesn't start until they are. Requires at least 2,500 sold customers in our coverage area (Los Angeles and Ventura County). Answer and Basic: first 30 days included with setup, with unlimited tuning; cancel before day 31 and you never pay a monthly fee. Setup fees are non‑refundable. Grow is a 12‑month agreement with $2,500 setup; ad spend is paid by you directly to Meta and Google. *Some features depend on your store's CRM and website software. We'll confirm what works for your store before you sign up.</p>
 </section>
 
 <!-- VIDEO -->
@@ -477,15 +501,6 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
   </div>
 </section>
 
-<!-- QUOTE -->
-<section class="wrap sec" style="padding-top:10px">
-  <div class="quote reveal">
-    <p>“Emilytix is professional, responsive, and easy to work with. It gives businesses a smarter way to handle calls and create a better customer experience.”</p>
-    <img src="/assets/omar-velazquez-testimonial.jpg" alt="Omar Velazquez" loading="lazy">
-    <div class="by">OMAR VELAZQUEZ · PRESIDENT, KELLER WILLIAMS REALTY · OXNARD, CA</div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="wrap sec" id="faq">
   <div class="sec-head c reveal"><span class="eyebrow">FAQ</span><h2>Straight answers.</h2></div>
@@ -494,7 +509,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
     <details><summary>Does Emily call my customers?</summary><p>On Buyer Radar, no. Emily manages the data: she ranks who is most in‑market, sends your daily digest, tags buyers in your CRM and drafts outreach. Your team makes the calls. On Answer, Emily answers your incoming calls.</p></details>
     <details><summary>Do I get contact info for website shoppers?</summary><p>No. Website shopper data shows which vehicles and pages get attention and builds Meta and Google ad audiences. It is not a call list. Contact info is only refreshed for your own sold customers.</p></details>
     <details><summary>Will it work with my CRM or DMS?</summary><p>You always get the daily digest by email and everything in your dashboard, with CSV export. Pushing buyers into your CRM depends on the software your store uses. We confirm what works for your store before you sign up.</p></details>
-    <details><summary>Is there a contract?</summary><p>Buyer Radar, Answer and Basic are month‑to‑month. Setup is charged today and covers your first 30 days, with unlimited tuning. Cancel before day 31 and you never pay a monthly fee. Setup fees are non‑refundable.</p></details>
+    <details><summary>Is there a contract?</summary><p>Buyer Radar, Answer and Basic are month‑to‑month. Setup is charged today and covers your first 30 days, with unlimited tuning. Buyer Radar comes with the 50‑buyer guarantee: if Radar hasn't found 50 of your past buyers back in market in your first 30 days, your monthly fee doesn't start until it has (stores with 2,500+ sold customers in Los Angeles or Ventura County). On Answer and Basic, cancel before day 31 and you never pay a monthly fee. Setup fees are non‑refundable.</p></details>
     <details><summary>What happens to my customer list?</summary><p>It's used only to run your Radar. It's never shared or sold, and it stays yours.</p></details>
   </div>
 </section>
