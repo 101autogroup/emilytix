@@ -1,6 +1,19 @@
 {
   "redirects": [
-    { "source": "/dealers", "destination": "/", "permanent": true },
-    { "source": "/dealers/", "destination": "/", "permanent": true }
+    {
+      "source": "/dealers",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dealers/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/proposal",
+      "destination": "https://my.emilytix.com/proposal",
+      "permanent": false
+    }
   ]
 }
