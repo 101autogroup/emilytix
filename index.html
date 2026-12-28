@@ -523,6 +523,43 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
 </div>
 
 <script>
+/* lead form guard: checks phone + email and adds a hidden "human" stamp (form_check).
+   The Make.com demo webhook drops website leads that arrive without form_check. */
+window.leadGuard=(function(){
+  var t0=Date.now(), human=false;
+  ['pointerdown','touchstart','keydown','input'].forEach(function(ev){
+    document.addEventListener(ev,function(e){if(e.isTrusted)human=true;},{capture:true,passive:true});
+  });
+  function fail(el,text,brief){
+    el.setCustomValidity(text); el.reportValidity();
+    var clear=function(){el.setCustomValidity('');};
+    if(brief) setTimeout(clear,2500); else el.addEventListener('input',clear,{once:true});
+    return Promise.resolve('');
+  }
+  function phoneOk(v){
+    var d=v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+    return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) && !/^(\d)\1{9}$/.test(d) && d.slice(0,3)!=='555';
+  }
+  /* only a domain that does not exist is rejected; lookup problems never block a lead */
+  function domainMissing(domain){
+    var look=fetch('https://dns.google/resolve?type=MX&name='+encodeURIComponent(domain))
+      .then(function(r){return r.json();}).then(function(j){return j.Status===3;}).catch(function(){return false;});
+    return Promise.race([look,new Promise(function(ok){setTimeout(function(){ok(false);},2000);})]);
+  }
+  /* resolves to the stamp, or '' after showing the visitor what to fix */
+  return function(emailEl,phoneEl){
+    var email=emailEl.value.trim();
+    if(!/^[^\s@<>]+@[^\s@<>]+\.[A-Za-z]{2,}$/.test(email)) return fail(emailEl,'Please enter a valid email address.');
+    if(!phoneOk(phoneEl.value)) return fail(phoneEl,'Please enter a valid 10-digit US phone number.');
+    if(!human||Date.now()-t0<3000) return fail(phoneEl,'One moment, then please press the button again.',true);
+    return domainMissing(email.split('@').pop()).then(function(missing){
+      if(missing) return fail(emailEl,'That email domain does not exist. Please check the spelling.');
+      return 'ok-'+Math.round((Date.now()-t0)/1000);
+    });
+  };
+})();
+</script>
+<script>
 /* video: big play + hero "Watch" button */
 (function(){
   var a=document.getElementById('demoAudio'),vids=[];
@@ -577,6 +614,9 @@ document.querySelectorAll('[data-plan]').forEach(function(el){el.addEventListene
       time:new Date().toISOString(), type:'Emilytix Dealer Demo'
     };
     var label=btn.textContent; btn.disabled=true; btn.textContent='Sending…';
+    window.leadGuard(form.elements['email'],form.elements['phone']).then(function(stamp){
+    if(!stamp){ btn.disabled=false; btn.textContent=label; return; }
+    payload.form_check=stamp;
     fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
       .catch(function(err){console.error('Webhook error:',err);})
       .then(function(){
@@ -585,6 +625,7 @@ document.querySelectorAll('[data-plan]').forEach(function(el){el.addEventListene
         msg.textContent="Thanks. We'll reach out within one business day to book your walkthrough.";
         btn.disabled=false; btn.textContent=label;
       });
+    });
   });
 })();
 
