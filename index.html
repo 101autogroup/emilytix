@@ -258,6 +258,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
   .grid2{grid-template-columns:1fr}
   .plan{padding:26px 22px}
   .kpi{padding:14px}
+  .tag.site{white-space:normal;max-width:132px;text-align:center;line-height:1.35;border-radius:14px}
   .kpi b{font-size:22px}
   .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,13,18,.94);border-top:1px solid var(--line2);backdrop-filter:blur(12px)}
   .mbar .btn{flex:1;padding:13px 10px;font-size:15px}
@@ -299,10 +300,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
       <div class="kpis">
         <div class="kpi"><b>20,500</b><span>sold customers watched</span></div>
         <div class="kpi hot"><b>427</b><span>shopping now</span></div>
-        <div class="kpi"><b>35</b><span>on your website</span></div>
+        <div class="kpi"><b>35</b><span>on your website (pixel added)</span></div>
       </div>
       <div class="row"><div class="who"><b>Maria G.</b><small>Bought 2022 RAV4 · active 2 days</small></div><span class="tag hot">Shopping now</span></div>
-      <div class="row"><div class="who"><b>David &amp; Kim L.</b><small>Bought 2021 Highlander · viewed 3 SUVs on your site</small></div><span class="tag site">On your website</span></div>
+      <div class="row"><div class="who"><b>David &amp; Kim L.</b><small>Bought 2021 Highlander · viewed 3 SUVs on your site</small></div><span class="tag site">On your website (Pixel Added)</span></div>
       <div class="row"><div class="who"><b>James R.</b><small>Bought 2020 Tacoma · researching trucks this week</small></div><span class="tag hot">Shopping now</span></div>
       <div class="row"><div class="who"><b>Ana P.</b><small>Bought 2023 Camry · no signals</small></div><span class="tag quiet">Quiet</span></div>
       <div class="feed-note">Illustration with sample data. Your own dashboard lives at my.emilytix.com.</div>
@@ -331,7 +332,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
   <div class="how">
     <div class="steps">
       <div class="step reveal"><div class="n">01</div><div><h3>Start with your sold list</h3><p>A simple export of your sold customers from your DMS or CRM. Turn on contact refresh and we update old phone numbers and emails too.</p></div></div>
-      <div class="step reveal"><div class="n">02</div><div><h3>Radar checks them every day</h3><p>Each customer is matched against live in‑market car‑shopper data from across the web and against visitors to your own website. Household is included: we can't tell if it's your customer or a family member shopping, so anyone at the same address counts.</p></div></div>
+      <div class="step reveal"><div class="n">02</div><div><h3>Radar checks them every day</h3><p>Each customer is matched against live in‑market car‑shopper data from across the web and, with the optional website pixel added, against visitors to your own website. Household is included: we can't tell if it's your customer or a family member shopping, so anyone at the same address counts.</p></div></div>
       <div class="step reveal"><div class="n">03</div><div><h3>Emily tells you who's back</h3><p>Emily flags each past buyer who is shopping again. You see them in your dashboard and can export the list for your team to call.</p></div></div>
     </div>
   </div>
@@ -358,8 +359,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
       <ul>
         <li><b>1 hr/month Senior Strategist session + custom audiences included</b></li>
         <li>Your sold customers checked every day for in‑market signals</li>
-        <li>Flagged “Shopping now” or “On your website”, with what they looked at</li>
-        <li>Dashboard at my.emilytix.com, with export</li>
+        <li>Flagged “Shopping now” or “On your website” (Pixel Added), with what they looked at</li>
+        <li>Dashboard with analytics</li>
         <li>Privacy policy &amp; consent setup</li>
       </ul>
       <div class="grow"><div class="freefirst"><b>Try it free first.</b><span>Run Buyer Radar on 100 of your sold customers and see who's shopping before you pay. <a href="https://my.emilytix.com/demo">Start the free demo →</a></span></div></div>
@@ -391,8 +392,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
       </div>
       <div class="addons grow">
         <h4>Add‑ons</h4>
-        <div class="addon"><span>Website pixel (shopper insights)</span><b>+$500/mo</b></div>
-        <div class="addon"><span>Retargeting audiences synced to Meta &amp; Google</span><b>+$595/mo</b></div>
+        <div class="addon"><span>Website pixel (shopper insights)</span></div>
+        <div class="addon"><span>Retargeting audiences synced to Meta &amp; Google</span></div>
         <div class="addon"><span>Grow: we run your Meta &amp; Google ads</span><b>$3,500/mo</b></div>
       </div>
       <a href="https://link.fastpaydirect.com/payment-link/6953254a931bca62f51b5cf9" class="btn btn-ghost">Start Answer →</a>
@@ -491,7 +492,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
 <section class="wrap sec" id="faq">
   <div class="sec-head c reveal"><span class="eyebrow">FAQ</span><h2>Straight answers.</h2></div>
   <div class="faq">
-    <details><summary>How does Buyer Radar know a past buyer is shopping?</summary><p>Two checks every day. Your sold list is matched against an in‑market audience built for your store: people in your area researching new cars, lease deals and the brands you sell. Your website pixel also recognizes past buyers who come back to your site.</p></details>
+    <details><summary>How does Buyer Radar know a past buyer is shopping?</summary><p>Every day, your sold list is matched against an in‑market audience built for your store: people in your area researching new cars, lease deals and the brands you sell. If you add the optional website pixel, Radar also recognizes past buyers who come back to your site.</p></details>
     <details><summary>Does Emily call my customers?</summary><p>On Buyer Radar, no. Emily manages the data and flags who is shopping again in your dashboard. Your team makes the calls. On Answer, Emily answers your incoming calls.</p></details>
     <details><summary>Do I get contact info for website shoppers?</summary><p>No. Website shopper data shows which vehicles and pages get attention and builds Meta and Google ad audiences. It is not a call list. Contact info is only refreshed for your own sold customers.</p></details>
     <details><summary>Will it work with my CRM or DMS?</summary><p>Everything is in your dashboard, with CSV export. Any CRM or DMS connection is custom and depends on the software your store uses. We confirm what works for your store before you sign up.</p></details>
