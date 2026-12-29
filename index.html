@@ -141,7 +141,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(10,13,18,.82);backdrop-filt
 .price{display:flex;align-items:baseline;gap:6px;margin:20px 0 2px}
 .price b{font-family:'Space Grotesk',sans-serif;font-size:50px;letter-spacing:-.03em;line-height:1}
 .price span{color:var(--dim)}
-.setup{color:var(--dim);font-size:14.5px}
+.setup{color:var(--dim);font-size:14.5px;margin-top:12px}
 .plan ul{list-style:none;margin:22px 0 24px;display:flex;flex-direction:column;gap:10px;font-size:15.5px}
 .plan li{padding-left:28px;position:relative}
 .plan li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:rgba(47,224,138,.14);border:1px solid rgba(47,224,138,.5)}
@@ -272,7 +272,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
     <a href="/" class="brand"><img src="/assets/brand/emilytix-mark.svg" class="brandmark" alt="Emilytix" width="34" height="34"><span class="brandtext"><span class="brandname">emily<span class="tix">tix</span></span><span class="tagline">Every call answered. Every buyer tracked.</span></span></a>
     <div class="navlinks">
       <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#plans">Plans</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="navright">
@@ -291,9 +291,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
     <div class="cta-row">
       <a href="https://my.emilytix.com/demo" class="btn btn-primary">Try it free on 100 customers</a>
       <button type="button" class="btn btn-ghost" id="watchBtn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch · 1 min</button>
-      <a href="#pricing" class="btn btn-ghost">See pricing</a>
+      <a href="tel:18054010258" class="btn btn-ghost">Call (805) 401‑0258</a>
     </div>
-    <div class="trust"><span>Checked every day</span><span>Month‑to‑month</span><span>First 30 days included with setup</span></div>
+    <div class="trust"><span>Checked every day</span><span>Month‑to‑month</span><span>Free to try</span></div>
   </div>
     <div class="feed" aria-label="Sample Buyer Radar dashboard">
       <div class="feed-top"><b>Buyer Radar · today</b><small>Sample view</small></div>
@@ -338,13 +338,17 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="wrap sec" id="pricing" style="padding-top:20px">
-  <div class="sec-head c reveal"><span class="eyebrow">Pricing</span><h2>Pick what your store needs.</h2><p>Month‑to‑month. Setup is charged today and your first 30 days are included. Monthly billing starts on day 31.</p></div>
+<!-- PLANS (no prices on this page: call or free trial). id="pricing" kept so old links still land here -->
+<section class="wrap sec" id="plans" style="padding-top:20px"><span id="pricing"></span>
+  <div class="sec-head c reveal"><span class="eyebrow">Plans</span><h2>Pick what your store needs.</h2><p>Month‑to‑month. Call <a href="tel:18054010258" style="color:var(--text);font-weight:600;white-space:nowrap">(805) 401‑0258</a> to talk about your store, or try Buyer Radar free.</p></div>
 
   <div class="payback reveal">
     <h3>One recovered sale a month <em>pays for Radar.</em></h3>
     <p>Every sale after that is profit. And you keep the service customer.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a href="https://my.emilytix.com/demo" class="btn btn-primary">Try Buyer Radar free</a>
+      <a href="tel:18054010258" class="btn btn-ghost">Call (805) 401‑0258</a>
+    </div>
   </div>
 
   <div class="plans">
@@ -354,8 +358,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
       <span class="kind">Data · run by Emily</span>
       <h3>Buyer Radar</h3>
       <p class="pitch">Keep your past buyers buying from you.</p>
-      <div class="price"><b>$1,295</b><span>/mo</span></div>
-      <div class="setup">+ $1,595 one‑time setup · live in 7–10 days</div>
+      <div class="setup">Live in 7–10 days</div>
       <ul>
         <li><b>1 hr/month Senior Strategist session + custom audiences included</b></li>
         <li>Your sold customers checked every day for in‑market signals</li>
@@ -365,8 +368,8 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
       </ul>
       <div class="grow"><div class="freefirst"><b>Try it free first.</b><span>Run Buyer Radar on 100 of your sold customers and see who's shopping before you pay. <a href="https://my.emilytix.com/demo">Start the free demo →</a></span></div></div>
       <p class="nocall">Emily manages your data on this plan. She doesn't take calls. Want her on the phones too? <a href="#answer">Add Answer</a>.</p>
-      <a href="https://link.fastpaydirect.com/payment-link/6ae830bc00921ddbe8ee1080" class="btn btn-primary">Start Buyer Radar →</a>
-      <p class="billing"><b>$1,595 today</b>, then $1,295/mo from day 31 · cancel anytime</p>
+      <a href="https://my.emilytix.com/demo" class="btn btn-primary">Try Buyer Radar free →</a>
+      <p class="billing">Or call <a href="tel:18054010258"><b>(805) 401‑0258</b></a></p>
     </div>
 
     <!-- ANSWER -->
@@ -374,10 +377,9 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
       <span class="kind">Phones · Smart BDC Agent</span>
       <h3>Answer</h3>
       <p class="pitch">Emily answers every sales and service call in 5 seconds, day or night.</p>
-      <div class="price"><b>$599</b><span>/mo</span></div>
-      <div class="setup">+ $995 one‑time setup · live in 3–5 days</div>
+      <div class="setup">Live in 3–5 days</div>
       <ul>
-        <li>24/7 on your existing numbers · 1,200 min/mo <small>($0.30/min after)</small></li>
+        <li>24/7 on your existing numbers · 1,200 min/mo</li>
         <li>Hot‑transfers ready buyers to your floor</li>
         <li>Books test drives and service, routes sales, service and parts</li>
         <li>Captures vehicle, trade and budget on every call</li>
@@ -394,22 +396,22 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
         <h4>Add‑ons</h4>
         <div class="addon"><span>Website pixel (shopper insights)</span></div>
         <div class="addon"><span>Retargeting audiences synced to Meta &amp; Google</span></div>
-        <div class="addon"><span>Grow: we run your Meta &amp; Google ads</span><b>$3,500/mo</b></div>
+        <div class="addon"><span>Grow: we run your Meta &amp; Google ads</span></div>
       </div>
-      <a href="https://link.fastpaydirect.com/payment-link/6953254a931bca62f51b5cf9" class="btn btn-ghost">Start Answer →</a>
-      <p class="billing"><b>$995 today</b>, then $599/mo from day 31 · cancel anytime</p>
+      <a href="tel:18054010258" class="btn btn-ghost">Call (805) 401‑0258</a>
+      <p class="billing">Ask about Answer for your store</p>
     </div>
   </div>
 
   <div class="strip reveal">
-    <p><b>Only need nights &amp; overflow?</b> Basic: $299/mo + $295 setup. Emily answers when you're closed or miss a call. 400 min/mo, lead summaries by email.<br><span class="shops">Repair shop, body shop or small lot? <a href="https://autoshopreceptionist.com">See plans built for you at AutoShopReceptionist.com →</a></span></p>
-    <a href="https://link.fastpaydirect.com/payment-link/6ae8257100921ddbe8ee1069" class="btn btn-ghost">Start Basic →</a>
+    <p><b>Only need nights &amp; overflow?</b> With Basic, Emily answers when you're closed or miss a call. 400 min/mo, lead summaries by email.<br><span class="shops">Repair shop, body shop or small lot? <a href="https://autoshopreceptionist.com">See plans built for you at AutoShopReceptionist.com →</a></span></p>
+    <a href="tel:18054010258" class="btn btn-ghost">Call (805) 401‑0258</a>
   </div>
   <div class="strip reveal" style="margin-top:12px">
-    <p><b>Dealer group or multi‑rooftop?</b> Enterprise plans from $10,000/mo.</p>
+    <p><b>Dealer group or multi‑rooftop?</b> We'll build a plan around your stores.</p>
     <a href="#demo" class="btn btn-ghost" data-plan="Enterprise / Dealer Group">Talk to us →</a>
   </div>
-  <p class="fine">Buyer Radar, Answer and Basic: first 30 days included with setup, with unlimited tuning; cancel before day 31 and you never pay a monthly fee. Setup fees are non‑refundable. Grow is a 12‑month agreement with $2,500 setup; ad spend is paid by you directly to Meta and Google. *Some features depend on your store's CRM and website software. We'll confirm what works for your store before you sign up.</p>
+  <p class="fine">Buyer Radar, Answer and Basic: first 30 days included with setup, with unlimited tuning; cancel before day 31 and you never pay a monthly fee. Setup fees are non‑refundable. Grow is a 12‑month agreement; ad spend is paid by you directly to Meta and Google. *Some features depend on your store's CRM and website software. We'll confirm what works for your store before you sign up.</p>
 </section>
 
 <!-- VIDEO -->
@@ -496,7 +498,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
     <details><summary>Does Emily call my customers?</summary><p>On Buyer Radar, no. Emily manages the data and flags who is shopping again in your dashboard. Your team makes the calls. On Answer, Emily answers your incoming calls.</p></details>
     <details><summary>Do I get contact info for website shoppers?</summary><p>No. Website shopper data shows which vehicles and pages get attention and builds Meta and Google ad audiences. It is not a call list. Contact info is only refreshed for your own sold customers.</p></details>
     <details><summary>Will it work with my CRM or DMS?</summary><p>Everything is in your dashboard, with CSV export. Any CRM or DMS connection is custom and depends on the software your store uses. We confirm what works for your store before you sign up.</p></details>
-    <details><summary>Is there a contract?</summary><p>Buyer Radar, Answer and Basic are month‑to‑month. Setup is charged today and covers your first 30 days, with unlimited tuning. Cancel before day 31 and you never pay a monthly fee. Setup fees are non‑refundable.</p></details>
+    <details><summary>Is there a contract?</summary><p>Buyer Radar, Answer and Basic are month‑to‑month. The setup fee is charged at sign‑up and covers your first 30 days, with unlimited tuning. Cancel before day 31 and you never pay a monthly fee. Setup fees are non‑refundable.</p></details>
     <details><summary>What happens to my customer list?</summary><p>It's used only to run your Radar. It's never shared or sold, and it stays yours.</p></details>
   </div>
 </section>
@@ -506,20 +508,20 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;position:relative;z
   <h2>See which of your customers are shopping right now.</h2>
   <div class="cta-row">
     <a href="https://my.emilytix.com/demo" class="btn btn-primary">Try it free on 100 customers</a>
-    <a href="#pricing" class="btn btn-ghost">See pricing</a>
+    <a href="tel:18054010258" class="btn btn-ghost">Call (805) 401‑0258</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap footin">
     <a href="/" class="brand"><img src="/assets/brand/emilytix-mark.svg" class="brandmark" alt="Emilytix" width="34" height="34"><span class="brandtext"><span class="brandname">emily<span class="tix">tix</span></span><span class="tagline">Every call answered. Every buyer tracked.</span></span></a>
-    <div class="flinks"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://my.emilytix.com/demo">Free demo</a><a href="https://my.emilytix.com">Client login</a><a href="mailto:sales@emilytix.com">sales@emilytix.com</a><a href="tel:18054010258">Call Emily: (805) 401‑0258</a><a href="https://autoshopreceptionist.com">Repair shops</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+    <div class="flinks"><a href="#how">How it works</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><a href="https://my.emilytix.com/demo">Free demo</a><a href="https://my.emilytix.com">Client login</a><a href="mailto:sales@emilytix.com">sales@emilytix.com</a><a href="tel:18054010258">Call Emily: (805) 401‑0258</a><a href="https://autoshopreceptionist.com">Repair shops</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
     <span>© 2026 Buyer Radar by Emilytix · Emilytix is a division of Joel DM Inc. · Oxnard, CA</span>
   </div>
 </footer>
 
 <div class="mbar">
-  <a href="#pricing" class="btn btn-ghost">Pricing</a>
+  <a href="tel:18054010258" class="btn btn-ghost">Call us</a>
   <a href="https://my.emilytix.com/demo" class="btn btn-primary">Try it free</a>
 </div>
 
